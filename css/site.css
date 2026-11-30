@@ -716,3 +716,98 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 64px)}
   .qd-foot{margin-top:20pt;padding-top:9pt;border-top:.75pt solid #ccd;display:flex;justify-content:space-between;font-size:8.5pt;color:#666}
 }
 
+
+/* ============ 홈 출고기: 큰 카드 1 + 작은 카드 4 ============ */
+.blog-grid--feature{grid-template-columns:1fr 1fr;gap:10px}
+.blog-grid--feature .bcard{display:block;position:relative;border-radius:16px;overflow:hidden;color:#fff;isolation:isolate}
+.blog-grid--feature .bcard:first-child{grid-column:1/-1}
+.blog-grid--feature .bcard .bthumb{aspect-ratio:1/1;border-radius:0}
+.blog-grid--feature .bcard:first-child .bthumb{aspect-ratio:4/3}
+.blog-grid--feature .bthumb img{transition:transform .5s}
+.blog-grid--feature .bcard:hover .bthumb img{transform:scale(1.04)}
+.blog-grid--feature .bcard .bbadge{top:10px;left:10px;font-size:11px;padding:3px 8px}
+.blog-grid--feature .bcard>div:last-child{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:36px 12px 12px;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
+.blog-grid--feature .bcard .btitle{margin:0;font-size:13.5px;color:#fff}
+.blog-grid--feature .bcard .bmeta{display:none;color:rgba(255,255,255,.82)}
+.blog-grid--feature .bcard:first-child .btitle{font-size:17px}
+.blog-grid--feature .bcard:first-child .bmeta{display:block}
+@media (min-width:640px){
+  .blog-grid--feature{grid-template-columns:1.15fr 1fr 1fr;gap:16px}
+  .blog-grid--feature .bcard{border-radius:20px}
+  .blog-grid--feature .bcard:first-child{grid-column:auto;grid-row:span 2}
+  .blog-grid--feature .bcard .bthumb{aspect-ratio:4/3;border-radius:0}
+  .blog-grid--feature .bcard:first-child .bthumb{aspect-ratio:auto;height:100%;min-height:320px}
+  .blog-grid--feature .bcard .bbadge{top:14px;left:14px;font-size:12px;padding:5px 10px}
+  .blog-grid--feature .bcard>div:last-child{padding:48px 18px 16px}
+  .blog-grid--feature .bcard .btitle{font-size:15px}
+  .blog-grid--feature .bcard:first-child>div:last-child{padding:80px 26px 24px}
+  .blog-grid--feature .bcard:first-child .btitle{font-size:22px;line-height:1.4}
+  .blog-grid--feature .bcard:first-child .bmeta{font-size:14px;margin-top:8px}
+}
+
+/* ============ 현장 스냅 (인스타그램) ============ */
+.snap-ico{position:absolute;top:8px;right:8px;width:22px;height:22px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));pointer-events:none}
+.snap-ico svg{width:100%;height:100%}
+/* 홈: 출고기 바로 아래 가로 한 줄 */
+.snap-home{padding-top:0}
+.snap-home .sec-head{margin-bottom:18px}
+.snap-strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter);scroll-snap-type:x mandatory}
+.snap-strip::-webkit-scrollbar{display:none}
+.snap-mini{position:relative;flex:0 0 38%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--bg-soft);scroll-snap-align:start}
+.snap-mini img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.snap-mini:hover img{transform:scale(1.05)}
+/* 스냅 페이지: 벽돌식 그리드 */
+.snap-sec{padding-top:8px}
+.snap-grid{display:flex;gap:10px;align-items:flex-start}
+.snap-col{flex:1 1 0;min-width:0;display:grid;gap:10px}
+.snap-tile{position:relative;display:block;width:100%;margin:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--bg-soft);cursor:zoom-in;break-inside:avoid}
+.snap-tile img{width:100%;height:auto;transition:transform .4s}
+.snap-tile:hover img{transform:scale(1.04)}
+.snap-col:nth-child(odd) .snap-tile:nth-child(odd) img,.snap-col:nth-child(even) .snap-tile:nth-child(even) img{aspect-ratio:4/5;object-fit:cover}
+.snap-col:nth-child(odd) .snap-tile:nth-child(even) img,.snap-col:nth-child(even) .snap-tile:nth-child(odd) img{aspect-ratio:1/1;object-fit:cover}
+.snap-more{display:flex;justify-content:center;margin-top:28px}
+.snap-empty{text-align:center;padding:48px 0;color:var(--ink-2);display:grid;gap:18px;justify-items:center}
+/* 크게 보기 */
+.snap-box{position:fixed;inset:0;z-index:200;background:rgba(10,15,30,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.sb-panel{position:relative;background:#fff;border-radius:20px;overflow:hidden;width:100%;max-width:1040px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow-y:auto}
+.sb-media{background:#000;display:flex;align-items:center;justify-content:center}
+.sb-media img,.sb-media video{width:100%;max-height:60vh;object-fit:contain}
+.sb-info{padding:20px 20px 24px}
+.sb-cap{margin-top:8px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+.sb-date{margin-top:8px;font-size:13px;color:var(--ink-3)}
+.sb-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.sb-ig{font-size:14px;font-weight:600;color:var(--ink-2);padding:8px 4px}
+.sb-ig:hover{color:var(--accent)}
+.sb-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.sb-nav{position:absolute;top:30vh;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+.sb-prev{left:10px}.sb-next{right:10px}
+@media (min-width:640px){
+  .snap-mini{flex-basis:calc((100% - 50px)/6)}
+  .snap-strip{margin:0;padding:0}
+  .snap-grid,.snap-col{gap:14px}
+  .snap-tile{border-radius:18px}
+}
+@media (min-width:1024px){
+  .snap-grid,.snap-col{gap:16px}
+  .sb-panel{flex-direction:row;overflow:hidden}
+  .sb-media{flex:1 1 62%;min-height:520px}
+  .sb-media img,.sb-media video{max-height:calc(100vh - 32px);height:100%}
+  .sb-info{flex:0 0 360px;padding:56px 28px 28px;overflow-y:auto}
+  .sb-nav{top:50%}
+  .sb-next{right:370px}
+}
+
+/* ============ Portfolio: 납품 사례 / 출고기 탭 ============ */
+.pf-sec{padding-top:8px}
+.pf-tabs{margin-bottom:22px}
+.pf-tabs .tab{display:inline-flex;align-items:center;height:46px;padding:0 24px;font-size:16px;font-weight:700}
+.snap-chips{margin-bottom:24px}
+.snap-chips .tab{height:36px;padding:0 14px;font-size:13.5px}
+.snap-chips .tab.on{background:var(--ink);border-color:var(--ink)}
+/* 상품 페이지 제작 안내 (2026-11-30) */
+.pd-guide-sec{padding:56px 0;border-top:1px solid var(--line)}
+.pd-g-h{font-size:17px;font-weight:700;margin:32px 0 10px}
+.pd-g-list{margin:0;padding-left:20px;font-size:15.5px;line-height:1.9;color:var(--ink-2)}
+.pd-g-table{margin-top:8px;max-width:420px}
+.pd-g-note{font-size:14px;color:var(--ink-3);margin-top:12px;line-height:1.7}
+@media (min-width:1024px){.pd-guide-sec{padding:80px 0}}

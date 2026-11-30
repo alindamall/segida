@@ -1,0 +1,5 @@
+# Curation 탭 삭제 · 현장 스냅 페이지 통합 (예전 주소로 들어와도 새 페이지로)
+/curation/*  /shop/        301
+/curation    /shop/        301
+/snap/*      /portfolio/   301
+/snap        /portfolio/   301

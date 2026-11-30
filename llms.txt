@@ -47,13 +47,13 @@
 ## 주요 페이지
 - 메인: https://alinda.kr/
 - 제품 라인업: https://alinda.kr/shop/
-- 용도별 추천: https://alinda.kr/curation/
 - 알린다 소개: https://alinda.kr/about/
 - 커스텀 텀블러: https://alinda.kr/tumbler/
 - 판촉 볼펜: https://alinda.kr/pen/
 - 답례품 세트: https://alinda.kr/gift/
 - 인쇄 방식 가이드: https://alinda.kr/guide/printing/
-- 납품 사례·출고기: https://alinda.kr/portfolio/
+- 납품 사례(현장 사진): https://alinda.kr/portfolio/
+- 출고기(블로그): https://alinda.kr/portfolio/shipping/
 
 ## 채널
 - 스마트스토어: https://smartstore.naver.com/alindamall
