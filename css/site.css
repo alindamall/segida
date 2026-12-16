@@ -329,8 +329,13 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 64px)}
 .pd-main{aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:var(--bg-soft);position:relative}
 .pd-main img{width:100%;height:100%;object-fit:cover}
 .pd-main .ph,.pcard-img .ph{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(-45deg,#ECEFF3 0 12px,#F4F6F9 12px 24px);color:var(--ink-3);font-size:13px;font-weight:600}
-.pd-thumbs{display:flex;gap:10px;margin-top:12px}
-.pd-thumbs button{width:76px;height:76px;border-radius:14px;overflow:hidden;border:2px solid transparent;background:var(--bg-soft);padding:0}
+.pd-thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.pd-thumbs::-webkit-scrollbar{display:none}
+.pd-thumbs button{position:relative;flex:none;width:76px;height:76px;border-radius:14px;overflow:hidden;border:2px solid transparent;background:var(--bg-soft);padding:0;cursor:pointer}
+.pd-thumbs button span{position:absolute;left:0;right:0;bottom:0;padding:2px 0;background:rgba(10,31,68,.72);color:#fff;font-size:10.5px;font-weight:700;text-align:center}
+.pd-cap{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:5px 12px;border-radius:999px;background:rgba(10,31,68,.72);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pd-prev{left:10px}.pd-next{right:10px}
 .pd-thumbs button.on{border-color:var(--primary)}
 .pd-thumbs img{width:100%;height:100%;object-fit:cover}
 .pd-cat{font-size:14px;font-weight:700;color:var(--accent)}
@@ -601,6 +606,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 64px)}
 .pcard-img .pcard-alt{position:absolute;inset:0;opacity:0;transition:opacity .35s,transform .5s;pointer-events:none}
 .pcard.has-alt .pcard-img img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .pcard.alt-on .pcard-alt{opacity:1}
+.pcard-img .pcard-alt--case{object-fit:contain;background:#fff}  /* 납품 사진(가로 4:3)은 잘리지 않게 흰 바탕에 맞춤 */
 @media (hover:hover){.pcard.has-alt:hover .pcard-alt,.pcard.has-alt:focus-visible .pcard-alt{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pcard-img .pcard-alt{transition:none}}
 
@@ -778,6 +784,13 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 64px)}
 .sb-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .sb-ig{font-size:14px;font-weight:600;color:var(--ink-2);padding:8px 4px}
 .sb-ig:hover{color:var(--accent)}
+/* 납품 사례(시트 연동): 사진 아래 제목 띠 · 크게 보기 제목/제품 정보 · 여러 장 표시 */
+.snap-cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:13px;font-weight:600;text-align:left;line-height:1.35;pointer-events:none}
+.sb-media{position:relative}
+.sb-count{position:absolute;left:12px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12.5px;font-weight:600}
+.sb-title{margin-top:8px;font-size:20px;line-height:1.4;font-weight:700;color:var(--ink)}
+.sb-meta{margin-top:8px;font-size:14px;color:var(--ink-2);line-height:1.6}
+.sb-meta i{font-style:normal;margin:0 6px;color:var(--ink-3)}
 .sb-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
 .sb-nav{position:absolute;top:30vh;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
 .sb-prev{left:10px}.sb-next{right:10px}

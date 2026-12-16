@@ -14,9 +14,10 @@
     render(); restart();
   });
   function card(p) {
-    var alt = p.img && p.img2;   // 두 번째 썸네일(인쇄 사례): 마우스를 올리면 보임
+    // 마우스를 올리면: 이 제품의 가장 최신 납품 사례(흰 배경) 사진, 없으면 두 번째 썸네일(인쇄 사례)
+    var alt = p.img && (p.case || p.img2);
     var img = (p.img ? '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="ph">사진 준비 중</div>') +
-      (alt ? '<img class="pcard-alt" src="' + p.img2 + '" alt="" loading="lazy">' : '') + (p.badge ? '<span class="pcard-badge pcard-badge--' + p.badge + '">' + (p.badge === 'sold' ? 'SOLD OUT' : 'SALE') + '</span>' : '');
+      (alt ? '<img class="pcard-alt' + (p.case ? ' pcard-alt--case' : '') + '" src="' + alt + '" alt="" loading="lazy">' : '') + (p.badge ? '<span class="pcard-badge pcard-badge--' + p.badge + '">' + (p.badge === 'sold' ? 'SOLD OUT' : 'SALE') + '</span>' : '');
     return '<a class="pcard' + (alt ? ' has-alt' : '') + '" href="' + p.url + '"><div class="pcard-img">' + img + '</div>' +
       '<div class="pcard-cat">' + p.cat + '</div><p class="pcard-name">' + esc(p.name) + '</p>' +
       '<div class="pcard-price">' + p.price + '</div>' +
