@@ -1,4 +1,4 @@
-/* shop.js — Shop 목록 필터: 카테고리(?cat=pen) + 카테고리별 세부 분류(?sub=…) */
+/* shop.js — Shop 목록 필터: 카테고리(#pen) + 카테고리별 세부 분류(#pen/세부분류). 예전 ?cat=pen&sub=… 도 받음 */
 (function () {
   var nav = document.getElementById('shopTabs'), btns = nav ? [].slice.call(nav.querySelectorAll('button')) : [],
       list = document.getElementById('shopList'), grid = document.getElementById('shopGrid'), cnt = document.getElementById('shopCount'),
@@ -10,7 +10,7 @@
     btns.forEach(function (x) { x.classList.toggle('on', x.dataset.f === cat); });
     var box = null;
     subBoxes.forEach(function (bx) { bx.hidden = bx.getAttribute('data-for') !== cat; if (!bx.hidden) box = bx; });
-    if (!box) sub = '';
+    if (!box || ![].some.call(box.querySelectorAll('button'), function (x) { return x.dataset.sub === sub; })) sub = '';  // 없는 세부 분류면 전체
     else box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.sub === sub); });
     grid.querySelectorAll('.pcard').forEach(function (c) {
       var show = (cat === 'all' || c.dataset.cat === cat) && (!sub || c.dataset.sub === sub);
@@ -18,10 +18,16 @@
     });
     cnt.textContent = n + '개 제품';
     var on = nav.querySelector('button.on'); if (on) nav.querySelector('.wrap').scrollLeft = on.offsetLeft - 20;
-    var u = new URL(location.href), b = nav.querySelector('button.on');
-    if (b && b.dataset.slug) u.searchParams.set('cat', b.dataset.slug); else u.searchParams.delete('cat');
-    if (sub) u.searchParams.set('sub', sub); else u.searchParams.delete('sub');
-    history.replaceState(null, '', u);
+    // 주소는 /shop/#pen , /shop/#gift/세부분류 (2026-12-21: ?cat= 은 검색엔진이 다른 페이지로 봐서 제목·설명 중복으로 잡힘 → # 로 바꿈)
+    var b = nav.querySelector('button.on'), h = b && b.dataset.slug ? '#' + b.dataset.slug + (sub ? '/' + encodeURIComponent(sub) : '') : '';
+    history.replaceState(null, '', location.pathname + h);
+  }
+  function fromUrl() {
+    var q = new URLSearchParams(location.search), m = location.hash.slice(1).split('/'),
+        slug = m[0] || q.get('cat'), s = m[0] ? decodeURIComponent(m[1] || '') : (q.get('sub') || ''),
+        t = slug && nav.querySelector('[data-slug="' + slug + '"]');
+    cat = t ? t.dataset.f : 'all'; sub = t ? s : '';
+    apply();
   }
   function toTop() {
     var top = list.getBoundingClientRect().top + scrollY - nav.offsetHeight - document.getElementById('header').offsetHeight;
@@ -37,6 +43,6 @@
       sub = b.dataset.sub; apply(); toTop();
     });
   });
-  var q = new URLSearchParams(location.search), t = q.get('cat') && nav.querySelector('[data-slug="' + q.get('cat') + '"]');
-  if (t) { cat = t.dataset.f; sub = q.get('sub') || ''; apply(); }
+  if (location.hash || location.search) fromUrl();  // 예전 ?cat= 링크도 받음
+  addEventListener('hashchange', function () { fromUrl(); toTop(); });  // Shop 화면에서 메뉴의 카테고리를 눌렀을 때
 })();

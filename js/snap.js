@@ -93,7 +93,7 @@
       (p.date ? '<p class="sb-date">' + fmt(p.date) + ' 납품</p>' : '') +
       '<div class="sb-btns">' +
       '<button type="button" class="btn btn--primary" data-quote="" data-purpose="' + esc(ks[0] ? ks[0].label : '') + '" data-msg="' + esc('납품 사례에서 본 제품 문의: ' + p.title + (p.product ? ' (' + p.product + ')' : '')) + '">이걸로 견적 문의</button>' +
-      (p.url ? '<a class="btn btn--line" href="' + esc(p.url) + '">이 제품 보기</a>' : shop ? '<a class="btn btn--line" href="' + R + 'shop/?cat=' + shop.shop + '">비슷한 제품 보기</a>' : '') +
+      (p.url ? '<a class="btn btn--line" href="' + esc(p.url) + '">이 제품 보기</a>' : shop ? '<a class="btn btn--line" href="' + R + 'shop/#' + shop.shop + '">비슷한 제품 보기</a>' : '') +
       '</div>';
     box.hidden = false; document.body.style.overflow = 'hidden';
   }

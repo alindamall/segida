@@ -13,15 +13,15 @@
 - 인쇄 방식: 레이저 각인, DTF 컬러 인쇄, 실크 인쇄
 
 ## 제품 라인업 (190개)
-- 브랜드 텀블러: 16개 — https://alinda.kr/shop/?cat=tumbler
-- 브랜드 주방용품: 17개 — https://alinda.kr/shop/?cat=kitchen
-- 볼펜: 70개 — https://alinda.kr/shop/?cat=pen
-- 선풍기: 4개 — https://alinda.kr/shop/?cat=fan
-- 굿즈키트/기프트세트: 44개 — https://alinda.kr/shop/?cat=gift
-- 오설록: 11개 — https://alinda.kr/shop/?cat=osulloc
-- 코스메틱: 22개 — https://alinda.kr/shop/?cat=cosmetic
-- 사무용품·전자제품: 5개 — https://alinda.kr/shop/?cat=office
-- DTF 스티커: 1개 — https://alinda.kr/shop/?cat=sticker
+- 브랜드 텀블러: 16개 — https://alinda.kr/shop/#tumbler
+- 브랜드 주방용품: 17개 — https://alinda.kr/shop/#kitchen
+- 볼펜: 70개 — https://alinda.kr/shop/#pen
+- 선풍기: 4개 — https://alinda.kr/shop/#fan
+- 굿즈키트/기프트세트: 44개 — https://alinda.kr/shop/#gift
+- 오설록: 11개 — https://alinda.kr/shop/#osulloc
+- 코스메틱: 22개 — https://alinda.kr/shop/#cosmetic
+- 사무용품·전자제품: 5개 — https://alinda.kr/shop/#office
+- DTF 스티커: 1개 — https://alinda.kr/shop/#sticker
 
 ## 용도별 추천
 - 기업 선물: 임직원 웰컴키트, 명절·창립 기념 선물, VIP·거래처 선물까지. 오래 곁에 두고 쓰는 제품에 로고를 새겨 브랜드를 기억하게 합니다.
