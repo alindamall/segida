@@ -325,7 +325,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 64px)}
 
 /* 상품 상세 */
 .pd{padding:28px 0 56px}
-.pd-grid{display:grid;gap:32px}
+.pd-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
 .pd-main{aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:var(--bg-soft);position:relative}
 .pd-main img{width:100%;height:100%;object-fit:cover}
 .pd-main .ph,.pcard-img .ph{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(-45deg,#ECEFF3 0 12px,#F4F6F9 12px 24px);color:var(--ink-3);font-size:13px;font-weight:600}
@@ -407,7 +407,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 64px)}
   .pgrid{grid-template-columns:repeat(4,1fr);gap:44px 20px}
   .shop-list{padding-bottom:130px}
   .pd{padding:40px 0 100px}
-  .pd-grid{grid-template-columns:1.1fr 1fr;gap:72px;align-items:start}
+  .pd-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px;align-items:start}
   .pd-info{position:sticky;top:calc(var(--header-h) + 24px)}
   .pd-cta{grid-template-columns:1fr 1fr}
   .pd-about{padding:100px 0}
@@ -824,3 +824,46 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 64px)}
 .pd-g-table{margin-top:8px;max-width:420px}
 .pd-g-note{font-size:14px;color:var(--ink-3);margin-top:12px;line-height:1.7}
 @media (min-width:1024px){.pd-guide-sec{padding:80px 0}}
+
+/* 상품 상세 본문 속 출고기 (products/<id>/story.txt) */
+.pd-log{margin-top:44px;text-align:center}
+.pd-log h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.pd-log p{font-size:16.5px;line-height:1.9;color:var(--ink-2);margin:28px 0 40px;word-break:keep-all}
+.pd-log img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto 14px;border-radius:14px}
+.pd-log .btn{margin-top:4px}
+
+/* 상단 제품 검색 (js/search.js) */
+.sch{position:fixed;inset:0;z-index:70}
+.sch-bg{position:absolute;inset:0;background:rgba(10,31,68,.5)}
+.sch-box{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}
+.sch-form{display:flex;align-items:center;gap:10px;height:64px;padding:0 var(--gutter);border-bottom:1px solid var(--line);flex:none}
+.sch-form svg{width:22px;height:22px;flex:none;color:var(--ink-3)}
+.sch-form input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.sch-form input::-webkit-search-cancel-button{display:none}
+.sch-x{flex:none;font-size:15px;font-weight:600;color:var(--ink-2);padding:10px 0 10px 8px}
+.sch-out{flex:1;overflow-y:auto;padding:20px var(--gutter) 28px;overscroll-behavior:contain}
+.sch-h{font-size:13.5px;font-weight:600;color:var(--ink-3)}
+.sch-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sch-chips button{font-size:15px;font-weight:600;color:var(--ink-2);background:var(--bg-soft);padding:9px 16px;border-radius:999px}
+.sch-chips button:hover{background:var(--bg-blue);color:var(--accent)}
+.sch-list{list-style:none;margin:-8px -10px 0}
+.sch-list a{display:flex;align-items:center;gap:14px;padding:9px 10px;border-radius:14px}
+.sch-list a:hover,.sch-list a:focus-visible{background:var(--bg-soft);outline:0}
+.sch-list img,.sch-ph{width:56px;height:56px;flex:none;border-radius:10px;object-fit:cover;background:var(--bg-soft)}
+.sch-list a>span:last-child{min-width:0;display:block}
+.sch-list small{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.4}
+.sch-list b{display:block;font-size:15.5px;font-weight:600;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sch-list em{display:block;font-style:normal;font-size:14px;font-weight:700;line-height:1.5}
+.sch-all{position:sticky;bottom:0;box-shadow:0 0 0 8px #fff;display:block;width:100%;height:50px;margin-top:14px;border-radius:999px;background:var(--bg-soft);font-size:15px;font-weight:700}
+.sch-all:hover{background:var(--bg-blue);color:var(--accent)}
+.sch-none{text-align:center;padding:20px 0 36px}
+.sch-none b{font-size:18px;overflow-wrap:anywhere}
+.sch-none p{color:var(--ink-2);font-size:15px;margin:6px 0 18px}
+.shop-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:6px}
+.shop-q b{font-size:22px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.shop-q button{font-size:14px;font-weight:600;color:var(--accent);padding:6px 0}
+@media (min-width:1024px){
+  .sch-box{inset:88px auto auto 50%;transform:translateX(-50%);width:min(680px,calc(100% - 64px));max-height:calc(100vh - 128px);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(10,31,68,.25)}
+  .sch-form{height:72px;padding:0 28px}.sch-form input{font-size:19px}
+  .sch-out{padding:22px 28px 28px}
+}

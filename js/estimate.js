@@ -1,5 +1,6 @@
 /* estimate.js — 옵션 및 견적 페이지 (/estimate/?id=상품ID)
    가격·옵션은 build.py 가 시트 제품목록의 '견적: …' 칸에서 만든 estimate-data.js 에서 옴
+   ship: [박스당 수량, 박스당 운송비] (시트 '견적: 운송비', 없으면 운송비 줄 없음)
    tiers: [[시작 수량, 끝 수량(null=그 이상), 단가(null=별도 문의)]], prints/packs/adds: [[이름, 개당 금액]] */
 (function () {
   var EST = window.EST || {};
@@ -24,7 +25,7 @@
     var one = function (r) { return r[2] === 'q' ? '별도 문의' : r[2] === 'f' ? '일괄 ' + won(r[3]) : plus(r[3]); };
     if (rules.length === 1 && rules[0][0] <= 1 && rules[0][1] == null) return one(rules[0]);
     return rules.map(function (r) {
-      var c = r[1] == null ? fmt(r[0]) + '개 이상' : r[0] <= 1 ? fmt(r[1] + 1) + '개 미만' : fmt(r[0]) + '~' + fmt(r[1]) + '개';
+      var c = r[1] == null ? fmt(r[0]) + '개 이상' : r[0] <= 1 ? (r[1] % 10 ? fmt(r[1] + 1) + '개 미만' : fmt(r[1]) + '개 이하') : fmt(r[0]) + '~' + fmt(r[1]) + '개';
       return c + ' ' + one(r);
     }).join(' · ');
   }
@@ -86,6 +87,7 @@
         '<input id="estQty" inputmode="numeric" value="' + fmt(startQ) + '" aria-label="제작 수량"><span>개</span>' +
         '<button type="button" data-step="1" aria-label="수량 늘리기">+</button></div>' +
         '<table class="est-tiers"><thead><tr><th>수량</th><th>제품 단가</th></tr></thead><tbody>' + tierRows + '</tbody></table>' +
+        (x.ship ? '<p class="est-note">운송비: 1박스(' + fmt(x.ship[0]) + '개 입수)당 ' + won(x.ship[1]) + ' · 수량에 맞춰 견적금액에 더해져요.</p>' : '') +
       '</fieldset>' +
       '<div class="est-foot" id="estFoot" aria-live="polite"></div>' +
     '</form>';
@@ -111,7 +113,7 @@
     var ok = n >= minQ && tier && tier[2] != null && !ask;
     form.querySelectorAll('.est-tiers tr[data-q]').forEach(function (r) { r.classList.toggle('on', !!tier && +r.dataset.q === tier[0]); });
     var c = { n: n, tier: tier, pr: pr, pk: pk, ad: ad, color: color, chosen: chosen, ask: ask, ok: ok, under: n < minQ };
-    c.unit = ok ? Math.round(sums(rows(c)).supply / n) : 0;   // 일괄 금액까지 나눈 개당 금액
+    c.unit = ok ? Math.round(sums(rows(c).filter(function (r) { return !r.ship; })).supply / n) : 0;   // 일괄 금액까지 나눈 개당 금액 (운송비는 뺌)
     return c;
   }
   /* 견적 행: 제품 / 인쇄 / 포장 / 추가 옵션을 각각 한 줄씩. 일괄 금액은 '1식'으로 따로 한 줄
@@ -123,8 +125,10 @@
       if (o.c.f) r.push({ name: nm + ' (일괄)', spec: '', qty: 1, ea: '식', unit: o.c.f });
       if (o.c.u || !o.c.f) r.push({ name: nm, spec: '', qty: c.n, ea: 'EA', unit: o.c.u });
     });
+    if (x.ship) r.push({ name: '운송비', spec: '1박스 ' + fmt(x.ship[0]) + '개 입수', qty: Math.ceil(c.n / x.ship[0]), ea: '박스', unit: x.ship[1], ship: true });
     return r.map(function (v) { v.supply = v.unit * v.qty; v.vat = Math.round(v.supply * 0.1); return v; });
   }
+  function boxes(n) { return Math.ceil(n / x.ship[0]); }
   function sums(list) { return list.reduce(function (a, r) { a.supply += r.supply; a.vat += r.vat; return a; }, { supply: 0, vat: 0 }); }
   function opts(c) {
     var l = [];
@@ -141,9 +145,9 @@
       : c.ask && c.tier && c.tier[2] != null ? c.ask.name + ' · ' + fmt(c.n) + '개는 수량에 맞춰 별도로 견적을 드려요.'
       : !c.ok ? fmt(c.n) + '개는 수량에 맞춰 별도로 견적을 드려요.' : '';
     document.getElementById('estFoot').innerHTML = (warn ? '<p class="est-warn">' + warn + '</p>' : '') +
-      '<p class="est-note">표시 금액은 예상 견적이에요(VAT 별도' + (c.ok ? ', 포함 시 ' + won(supply + vat) : '') + '). 디자인·배송 조건에 따라 달라질 수 있어 상담 후 정확한 금액을 안내해 드려요.</p>';
+      '<p class="est-note">표시 금액은 예상 견적이에요(VAT 별도' + (c.ok ? ', 포함 시 ' + won(supply + vat) : '') + ')' + (c.ok && x.ship ? '. 운송비 ' + won(boxes(c.n) * x.ship[1]) + '(' + fmt(boxes(c.n)) + '박스) 포함' : '') + '. 디자인·배송 조건에 따라 달라질 수 있어 상담 후 정확한 금액을 안내해 드려요.</p>';
     var msg = '[예상 견적] ' + x.name + '\n' + lines.map(function (l) { return l[0] + ': ' + l[1]; }).join('\n') +
-      '\n수량: ' + fmt(c.n) + '개' + (c.ok ? '\n개당 ' + won(c.unit) + ' / 합계 ' + won(supply) + ' (VAT 별도)' : '');
+      '\n수량: ' + fmt(c.n) + '개' + (c.ok ? '\n개당 ' + won(c.unit) + ' / 합계 ' + won(supply) + ' (VAT 별도' + (x.ship ? ', 운송비 포함' : '') + ')' : '');
     /* 아래 고정 바: 제작수량 · 예상 제작기간 · 개당 단가 · 예상 견적금액 + 버튼 */
     var bar = document.getElementById('estBar');
     bar.innerHTML =
@@ -151,7 +155,7 @@
         '<div class="eb-q"><dt>제작수량</dt><dd>' + fmt(c.n) + '개</dd></div>' +
         (x.leadtime ? '<div class="eb-lt"><dt>예상 제작기간</dt><dd>' + esc(x.leadtime) + '</dd></div>' : '') +
         '<div class="eb-u"><dt>개당 단가</dt><dd>' + (c.ok ? won(c.unit) : '-') + '</dd></div>' +
-        '<div class="eb-t"><dt>예상 견적금액<small>(VAT 별도)</small></dt><dd>' + (c.ok ? won(supply) : '별도 안내') + '</dd></div>' +
+        '<div class="eb-t"><dt>예상 견적금액<small>(VAT 별도' + (x.ship ? '·운송비 포함' : '') + ')</small></dt><dd>' + (c.ok ? won(supply) : '별도 안내') + '</dd></div>' +
       '</dl>' +
       '<div class="eb-btns">' +
         (c.ok ? '<button type="button" class="btn btn--line" id="estPrint">견적서<span class="eb-long"> 다운로드</span></button>' : '') +
@@ -196,9 +200,9 @@
             '<td>' + fmt(r.qty) + ' ' + r.ea + '</td><td class="r">' + (r.unit ? fmt(r.unit) : '무료') + '</td><td class="r">' + fmt(r.supply) + '</td>' +
             '<td class="r">' + fmt(r.vat) + '</td><td class="r">' + fmt(r.supply + r.vat) + '</td></tr>';
         }).join('') +
-        '</tbody><tfoot><tr><td colspan="2">합계</td><td></td><td class="r">' + (list.some(function (r) { return r.ea === '식'; }) ? '' : fmt(c.unit)) + '</td><td class="r">' + fmt(supply) + '</td><td class="r">' + fmt(vat) + '</td><td class="r"><b>' + fmt(total) + '</b></td></tr></tfoot></table>' +
+        '</tbody><tfoot><tr><td colspan="2">합계</td><td></td><td class="r">' + (list.some(function (r) { return r.ea !== 'EA'; }) ? '' : fmt(c.unit)) + '</td><td class="r">' + fmt(supply) + '</td><td class="r">' + fmt(vat) + '</td><td class="r"><b>' + fmt(total) + '</b></td></tr></tfoot></table>' +
       '<div class="qd-note"><h3>비고</h3>' +
-        '<p>· 상기 금액은 <b>제품·인쇄·포장비와 부가세가 포함</b>된 금액입니다.</p>' +
+        '<p>· 상기 금액은 <b>제품·인쇄·포장비' + (x.ship ? '·운송비' : '') + '와 부가세가 포함</b>된 금액입니다.</p>' +
         '<p>· 홈페이지에서 선택하신 옵션으로 계산한 <b>예상 견적</b>이며, 시안·배송 조건 확인 후 확정됩니다.</p>' +
         (x.leadtime ? '<p>· 예상 제작 기간: ' + esc(x.leadtime) + '</p>' : '') +
         '<p>· 인쇄 시안 확정 후 제작이 진행되며, 수량 변경 시 견적이 달라질 수 있습니다.</p></div>' +
